@@ -1,0 +1,23 @@
+<html><head><meta charset="utf-8"><title>Runbook: time service on app servers</title>
+<style>body{font-family:Arial,sans-serif;font-size:11pt} table{border-collapse:collapse} td,th{border:1px solid #888;padding:3px 8px} code{font-family:"Courier New",monospace}</style></head><body>
+<h1>Runbook: time service on app servers</h1>
+<p>Site SITEA – servers app01.corp.example.mil and app02.corp.example.mil (192.0.2.11, 192.0.2.12). Owner: platform team. Rev 3.</p>
+<h2>1. Before you start</h2>
+<p>Tell the duty manager. Have the change ticket open. Do the servers one after the other, never both at once.</p>
+<ol><li>Check the time service is installed: <code>rpm -q chrony</code></li>
+<li>Check it is running: <code>systemctl is-active chronyd</code></li>
+<li>Note the current sources: <code>chronyc sources -v</code></li></ol>
+<h2>2. Change the time source</h2>
+<table><tr><th>Setting</th><th>Old value</th><th>New value</th></tr>
+<tr><td>server</td><td>192.0.2.1</td><td>192.0.2.53</td></tr><tr><td>makestep</td><td>1.0 3</td><td>1.0 3 (no change)</td></tr></table>
+<ol><li>Save a copy of <code>/etc/chrony.conf</code>.</li>
+<li>In <code>/etc/chrony.conf</code> replace the line <code>server 192.0.2.1 iburst</code> with <code>server 192.0.2.53 iburst</code>.</li>
+<li>Restart the service: <code>systemctl restart chronyd</code></li></ol>
+<h2>3. Check</h2>
+<ul><li>The new source is shown and reachable: <code>chronyc sources</code> shows 192.0.2.53 with a “^*”.</li>
+<li>The offset is below 100 ms: <code>chronyc tracking</code></li></ul>
+<h2>4. If it goes wrong</h2>
+<p>Put the saved copy of <code>/etc/chrony.conf</code> back and restart the service. Call the platform team.</p>
+<h2>5. By hand</h2>
+<p>Close the change ticket and write the result in the shift log.</p>
+</body></html>

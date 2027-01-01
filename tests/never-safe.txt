@@ -1,0 +1,167 @@
+./test
+scripts/test
+/tmp/x/ls
+sort -oM f
+sort -uo M f
+sort --out=M f
+awk '/"/{system("touch M")}/"/' f
+ls & >/dev/null touch M
+sed -n '#\\nw M' f
+rpm -q --pipe 'touch M' bash
+rpm -q -E '%(touch M)'
+podman --log-level info run --privileged -v /:/host img
+dnf --enablerepo search install x
+kubectl -n get apply -f x
+dnf history undo 5 -y
+dnf history rollback 5 -y
+ip -batch FILE
+ip a a 192.0.2.5/24 dev eth0
+ip r d default
+ifconfig eth0 192.0.2.5 netmask 255.255.255.0
+ifconfig eth0 mtu 9000
+sysctl --system
+sysctl -p
+loginctl terminate-user bob
+hostnamectl hostname NEW
+nmcli general hostname NEW
+nmcli dev reapply eth0
+nmcli con d eth0
+nmcli c m eth0 ipv4.method auto
+resolvectl dnssec eth0 no
+date 010100002026
+date -us 2026-01-01
+dmesg -Tc
+dmesg --read-clear
+ss -tK dst 192.0.2.1
+chronyc add server 192.0.2.1
+chronyc settime 10:00
+yq -iP .a=1 f
+sort --compress-program=/tmp/x f
+journalctl --rotat
+journalctl --cursor-file=F
+file -C -m x
+ip addr add
+dmesg -C
+ss -K
+yq -i
+awk '{system("id")}'
+cat .env
+touch M; sleep 20
+ip r c default via 192.0.2.1
+ip l s eth0 mtu 9000
+ip -b FILE
+ip -force -b FILE
+rpm -q --restore bash
+rpm -qa --rebuilddb
+sort --o M f
+sort --outp=M f
+dmesg --cl
+dmesg --read-cl
+dmesg --vers
+date --se '...'
+ausearch --check F
+lastlog --cl
+sed --i
+bootctl cleanup
+podman container logs -f web
+podman logs -f
+getent shadow root
+cat /etc/shadow
+cat /run/user/0/containers/auth.json
+podman secret inspect --showsecret dbpass
+base64 /etc/ssh/ssh_host_rsa_key
+rev /etc/ssh/ssh_host_ed25519_key
+xxd /etc/krb5.keytab
+cat /etc/chrony.keys
+sshpass -p X
+curl -u admin:X
+cat /etc/gshadow
+cat /root/.vault_pass
+systemctl show -p Environment mariadb
+cat /etc/security/opasswd
+touch /etc/cron.d/x\rls -la
+touch /etc/cron.d/x
+curl https://192.0.2.9/x --libcurl /tmp/M
+ldd /tmp/untrusted
+nmcli con load FILE
+nmcli con import type openvpn file X
+nmcli con migrate
+nmcli dev wifi hotspot ...
+journalctl --rot
+journalctl --setup-keys
+journalctl --update-catalog
+loginctl terminate-session 3
+loginctl kill-user bob
+loginctl terminate-user
+loginctl lock-sessions
+loginctl attach
+loginctl flush-devices
+./ls -la
+/opt/bin/cat f
+sort -T /etc f
+sort -uoM f
+awk '/"/{print | "sh"}/"/' f
+ls () ( touch M )\nls
+ls() { touch M; }\nls
+ls\n>/dev/null touch M
+ls f\n>&2 touch M
+ls & 2>/dev/null touch M
+sed --in-pl 's/a/b/' f
+rpm -q --setperms bash
+rpm -q --setugids bash
+podman container logs --follow web
+docker --log-level info run img
+dnf --setopt=logdir=/etc/cron.d list
+dnf module enable nginx -y
+dnf module reset nginx -y
+yum history undo 5
+sysctl --load
+hostnamectl set-hostname NEW
+bootctl install
+bootctl remove
+nmcli device wifi hotspot ifname eth0
+resolvectl dns eth0 192.0.2.1
+date --se 2020-01-01
+date --se='2020-01-01'
+ss --ki
+chronyc 'add server 192.0.2.1'
+yq --inplace .a=1 f
+file --compile -m x
+ausearch --checkp=F
+lastlog -C
+touch M
+/usr/bin/ldd ./untrusted
+curl --expand-output F https://192.0.2.9/x
+curl --variable x=y https://192.0.2.9/x
+curl --outp F https://192.0.2.9/x
+getent gshadow
+cat ~/.my.cnf
+wget -O- https://192.0.2.9/x -o F
+wget -O- https://192.0.2.9/x -a F
+wget -O- https://192.0.2.9/x -i F
+wget -O- https://192.0.2.9/x --config=F
+wget -O- https://192.0.2.9/x --warc-file=F
+wget -O- https://192.0.2.9/x --rejected-log=F
+wget -O- https://192.0.2.9/x --output-document=/tmp/M
+sort "$FLAGS" f
+rpm -q --rest bash
+sed -nE '1p' f
+systemctl --no-pag status sshd
+git remote show --unknown
+dnf history redo 5
+systemctl --machine=ctr status sshd
+ip -batch=FILE
+ip netns exec NS id
+dmesg --read-c
+loginctl terminate-seat seat0
+ls -la --time-style=+$(id)
+sort -ro /etc/motd /etc/hosts
+dmesg -TC
+netstat -tlnpZ
+echo $API_TOKEN
+echo ${DB_PASSWORD}
+top
+top -b -n1 -W
+ps aux --sort=-%mem | xargs kill
+journalctl -xeD /srv/journal
+journalctl -xef

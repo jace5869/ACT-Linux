@@ -1,0 +1,15 @@
+[Unit]
+Description=ACT health check (diagnose, apply pre-approved fixes, report)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# GENAI_KEY=... (or ACT_PROVIDER=asksage + ASKSAGE_API_KEY=...), ALLOW=..., MAIL_TO=...
+# Keep this file root-only: chmod 600 /etc/act/act-health.env
+EnvironmentFile=/etc/act/act-health.env
+ExecStart=/usr/local/sbin/act-healthcheck.sh
+# Diagnosis needs the journal; pre-approved fixes (systemctl restart ...) need root.
+User=root
+Nice=10
+TimeoutStartSec=20min

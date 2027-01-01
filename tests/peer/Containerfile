@@ -1,0 +1,64 @@
+ARG BASE_IMAGE=docker.io/library/almalinux:9
+FROM ${BASE_IMAGE}
+
+RUN dnf -y install --setopt=install_weak_deps=False \
+        openssh-server \
+        openssh-clients \
+        sudo \
+        python3 \
+        procps-ng \
+        iproute \
+        nftables \
+        util-linux \
+        findutils \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf
+
+# Wheel user `jane` with NO password baked into the image.
+# The throw-away password is set at container start time via stdin.
+RUN useradd -m -G wheel -s /bin/bash jane \
+    && usermod -L jane
+
+# sudoers policy required by the test: timestamp_timeout=0 and use_pty.
+RUN printf '%s\n' \
+        'Defaults timestamp_timeout=0' \
+        'Defaults use_pty' \
+        '%wheel ALL=(ALL) ALL' \
+        > /etc/sudoers.d/90-peer-test \
+    && chmod 0440 /etc/sudoers.d/90-peer-test \
+    && visudo -cf /etc/sudoers.d/90-peer-test
+
+# Configure sshd cleanly across EL8/9/10 (OpenSSH uses first match wins).
+RUN ssh-keygen -A \
+    && sed -i -E \
+        -e '/^[[:space:]]*PasswordAuthentication[[:space:]]+/d' \
+        -e '/^[[:space:]]*PermitRootLogin[[:space:]]+/d' \
+        -e '/^[[:space:]]*UsePAM[[:space:]]+/d' \
+        /etc/ssh/sshd_config \
+    && { printf '%s\n' \
+        'PasswordAuthentication yes' \
+        'PermitRootLogin no' \
+        'UsePAM yes'; \
+        cat /etc/ssh/sshd_config; } > /etc/ssh/sshd_config.new \
+    && mv /etc/ssh/sshd_config.new /etc/ssh/sshd_config \
+    && chmod 0600 /etc/ssh/sshd_config \
+    && if [ -f /etc/pam.d/sshd ]; then \
+        sed -i -E 's/^session[[:space:]]+required[[:space:]]+pam_loginuid\.so/session optional pam_loginuid.so/' /etc/pam.d/sshd; \
+    fi
+
+# Harmless fixture files for peer_read log/list and refusal checks.
+RUN mkdir -p -m 0755 /var/log/peer-test-dir \
+    && mkdir -p -m 0700 /var/log/audit \
+    && printf '%s\n' \
+        '2026-12-31T10:00:00Z host=server info=boot ok' \
+        '2026-12-31T10:01:00Z host=server info=peer-marker-needle found' \
+        '2026-12-31T10:02:00Z host=server info=done' \
+        > /var/log/peer-test.log \
+    && chmod 0644 /var/log/peer-test.log \
+    && printf '%s\n' '2026-12-31T10:00:00Z sample list file' > /var/log/peer-test-dir/a.log \
+    && chmod 0644 /var/log/peer-test-dir/a.log \
+    && ln -s /var/log/peer-test.log /var/log/peer-test-symlink \
+    && printf '%s\n' 'type=TEST msg=dummy-audit-secret-line' > /var/log/audit/audit.log \
+    && chmod 0600 /var/log/audit/audit.log
+
+CMD ["/usr/sbin/sshd", "-D", "-e"]
